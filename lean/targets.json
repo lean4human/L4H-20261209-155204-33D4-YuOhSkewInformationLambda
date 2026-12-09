@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155204-33D4-YuOhSkewInformationLambda",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every regular normalized symmetric operator monotone function $f$, define \n\n$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$\n\nIs it always true that $\\lambda_f=\\min\\{1,1/(4f(0))\\}$? Equivalently, is $\\min\\{1,1/(4f(0))\\}$ the least element of $\\{F_f(x):x\\ge 0\\}$ for every such $f$?",
+          "title": "Yu–Oh conjecture on the metric-adjusted skew information constant",
+          "value": "The scalar minimum $\\lambda_f$ enters the refinement of the Robertson–Schrödinger uncertainty relation in Eq. (23). The conjecture asks whether that minimum, for every admissible function, can be read off from $F_f(0)$ and $F_f(1)$."
+        },
+        "zh": {
+          "statement": "对任意正则、归一化、对称的算子单调函数 $f$，定义 \n\n$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$\n\n是否总有 $\\lambda_f=\\min\\{1,1/(4f(0))\\}$？等价地，对每个这样的 $f$，$\\min\\{1,1/(4f(0))\\}$ 是否为 $\\{F_f(x):x\\ge 0\\}$ 的最小元？",
+          "title": "Yu–Oh 的度量调整斜信息常数猜想",
+          "value": "标量最小值 $\\lambda_f$ 出现在原文式 (23) 对 Robertson–Schrödinger 不确定性关系的改进中。猜想询问对每个合格函数，能否由 $F_f(0)$ 和 $F_f(1)$ 确定这个最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sixia Yu",
+          "C. H. Oh"
+        ],
+        "locator": "Page 5, Appendix 2, Range of λ_f. Equation (A.5) defines F. The paragraph beginning “We note that” states the conjecture in the sentence beginning “Numerical evidences show”.",
+        "path": "README.md",
+        "prior_credit": "Sixia Yu and C. H. Oh posed the endpoint formula in Appendix 2 of the 2013 preprint. TrureTuring later refuted the universally quantified formula by constructing a regular normalized symmetric operator monotone function with an interior value below both endpoint values.",
+        "revision": "a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
+        "sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87"
+      },
+      "state": "preparing",
+      "target_digest": "2bf3cd7c9784bead7a4e5c4ad8f1e24f239b736a31d5b090af16041fe8a82c8a"
+    }
+  }
 }
