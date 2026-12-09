@@ -24,6 +24,30 @@
           "value": "标量最小值 $\\lambda_f$ 出现在原文式 (23) 对 Robertson–Schrödinger 不确定性关系的改进中。猜想询问对每个合格函数，能否由 $F_f(0)$ 和 $F_f(1)$ 确定这个最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "Regularity and scalar monotonicity keep both denominators positive at every nonnegative input. The reciprocal equation uses positive inputs. Both endpoint test points are included.",
+        "correspondence": {
+          "conclusion": "For every admissible function the smaller endpoint value is in the image of the integrand and is a lower bound for the image.",
+          "correspondence": "The matrix premise and conclusion retain the order direction. The image over Set.Ici 0 and the IsLeast predicate express the attained minimum in the paper.",
+          "definitions": "The paragraph after Eq. (20) gives the function class. Eq. (A.5) gives the scalar objective, including both factors of 2f(x).",
+          "hypotheses": "The target includes the scalar range, Loewner monotonicity in every finite matrix size, symmetry, normalization, and strict regularity.",
+          "reviewer": "site-review-6r8BLGJV4hgJnl12byyfKJkLxc_2Bd1XRtm6SK3uPcI",
+          "scope": "This is the full endpoint conjecture in Appendix 2, including its small-f(0) case. The independence question and the Park refinement question are distinct.",
+          "source_statement": "Page 5 of arXiv:1303.6404v1 defines the minimum in Appendix 2 and conjectures that it always equals the smaller endpoint value."
+        },
+        "dependencies": "The target depends on Mathlib. The separate proof candidate relies on the fixed TrureTuring revision and awaits the server and repository CI checks.",
+        "domains": "The scalar conditions and minimum concern the closed nonnegative half-line. The order condition ranges over complex matrices of every finite size.",
+        "evidence": {
+          "audit_sha256": "4d24ea6a4b35544f40fc51376f984cec1557dbe78d83b34c2aa3481a95a57e9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2bbf5d9b8549d76dbac3dd3d9967258418c569370fac69aaf220d35cc73b2a90"
+        },
+        "nonvacuity": "The fixed upstream counterexample is certified admissible and its image contains the value used to contradict the conjectured lower bound.",
+        "preparer": "site-publication-a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
+        "reviewer": "site-review-6r8BLGJV4hgJnl12byyfKJkLxc_2Bd1XRtm6SK3uPcI",
+        "source_sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87",
+        "target_digest": "2bf3cd7c9784bead7a4e5c4ad8f1e24f239b736a31d5b090af16041fe8a82c8a"
+      },
       "source": {
         "authors": [
           "Sixia Yu",
@@ -35,7 +59,7 @@
         "revision": "a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
         "sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bf3cd7c9784bead7a4e5c4ad8f1e24f239b736a31d5b090af16041fe8a82c8a"
     }
   }
