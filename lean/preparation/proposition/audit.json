@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular positive semidefinite matrices are included, so f is evaluated at zero when zero belongs to the spectrum. Size zero gives a trivial comparison.",
+      "clause": "matrix-order",
+      "conclusion": "The hypotheses on A and B imply cfc f A ≤ cfc f B in the Loewner order. This is the comparison f(A) ≤ f(B) stated by the authors.",
+      "definitions": "Positive semidefiniteness implies that the matrices are Hermitian and that their spectra lie on the nonnegative half-line. The cfc applies f to those spectra.",
+      "dependencies": "Mathlib provides the complex matrix order and continuous functional calculus. A scalar function restricted to a finite spectrum is continuous there.",
+      "hypotheses": "In the original chain 0 ≤ A ≤ B, B is automatically positive semidefinite. Lean writes both positive semidefiniteness premises explicitly.",
+      "nonvacuity": "At size one the premises include the pair of scalar matrices 0 and x for each x ≥ 0. The fixed upstream function is certified admissible.",
+      "quantifiers": "The source quantifies over all Hermitian pairs of the same size. Lean binds every finite size n and every pair of complex matrices.",
+      "scope_and_credit": "Yu and Oh specify operator monotonicity immediately after Eq. (20) on page 4. The target applies their comparison in every finite matrix dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the nonnegative domain and has strictly positive f-value. Reciprocal symmetry applies where 1/x is defined, namely x>0.",
+      "clause": "scalar-admissibility",
+      "conclusion": "The scalar and matrix conditions select the functions for which the universal endpoint minimum is asserted. Each condition is an antecedent.",
+      "definitions": "Admissible conjoins scalar nonnegativity, the preceding matrix condition, reciprocal symmetry, normalization, and strict regularity.",
+      "dependencies": "The scalar conditions use real arithmetic and the linked matrix-order predicate. The target imports Mathlib for these definitions.",
+      "hypotheses": "Normalization means f(1)=1 and regularity means f(0)>0. The reciprocal equation is exactly x times f(1/x) equals f(x).",
+      "nonvacuity": "The fixed upstream counterexample_admissible establishes all five conjuncts for the same rational function used in the refutation.",
+      "quantifiers": "For every nonnegative scalar, f is nonnegative. The reciprocal symmetry is universally quantified over strictly positive scalars.",
+      "scope_and_credit": "The conditions reproduce the function class given by Yu and Oh on page 4 after Eq. (20). The formalization extends the scalar domain to the reals with restrictions on the nonnegative inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0, regularity yields F(0)=1/(4f(0)). At x=1, the squared term vanishes and normalization yields F(1)=1.",
+      "clause": "eq-a5",
+      "conclusion": "Lean gives the same scalar value F for each f and each x in the domain. The surrounding target minimizes that value.",
+      "definitions": "The numerator subtracts f(0)(1−x)² divided by 2f(x) from 1+x. The full numerator is divided by 2f(x) again.",
+      "dependencies": "The expression uses real addition, subtraction, powers and division. Its admissible function domain comes from the preceding declarations.",
+      "hypotheses": "One-dimensional operator monotonicity and strict regularity give f(x) ≥ f(0)>0 over x≥0, so the denominators are positive.",
+      "nonvacuity": "Zero and one lie in the image domain with well-defined values. The fixed admissible example also uses an interior evaluation.",
+      "quantifiers": "The formula is parameterized by the admissible f. The image in the target ranges over every x in the closed nonnegative half-line.",
+      "scope_and_credit": "Equation (A.5) in Appendix 2 supplies the full scalar expression. The manuscript writes F with a subscript to make the parameter f explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints x=0 and x=1 are included. At f(0)=1/4, their values agree and the conjectured minimum is one.",
+      "clause": "endpoint-minimum",
+      "conclusion": "The endpoint minimum must be a value of F and must be less than or equal to every F-value in the image. This is the equality conjectured in Appendix 2.",
+      "definitions": "Set.Ici 0 represents the closed half-line. The image consists of the integrand values, with IsLeast asserting membership and a lower bound.",
+      "dependencies": "The proposition uses Mathlib and its local definitions. Solution.lean separately cites the fixed TrureTuring refutation.",
+      "hypotheses": "The complete admissibility predicate is the only premise on f. Both branches of the minimum of the two endpoint values are retained.",
+      "nonvacuity": "The fixed result uses an admissible function and a value at x=1/4 in the image to contradict the proposed lower bound.",
+      "quantifiers": "The outer quantifier ranges over every admissible f. The IsLeast property includes attainment and compares with every value at nonnegative x.",
+      "scope_and_credit": "Yu and Oh proposed the universal endpoint formula in 2013. TrureTuring is credited for the subsequent counterexample and its formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2bbf5d9b8549d76dbac3dd3d9967258418c569370fac69aaf220d35cc73b2a90",
+  "repository": "lean4human/L4H-20261209-155204-33D4-YuOhSkewInformationLambda",
+  "reviewer_operation": "site-review-6r8BLGJV4hgJnl12byyfKJkLxc_2Bd1XRtm6SK3uPcI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the universality of the endpoint conjecture and its equivalent least-element question. Each of the five admissibility conditions comes from page 4. The formula and closed domain agree with Eq. (A.5) on page 5. The target requires both attainment and the lower bound for the full conjecture, which also entails the small-f(0) case stated in the same sentence.",
+  "source_digest": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87",
+  "target_id": "proposition"
+}

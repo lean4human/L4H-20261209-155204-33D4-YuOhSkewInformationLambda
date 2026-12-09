@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:[0,\\infty)\\to[0,\\infty)$. For complex Hermitian matrices $A,B$ of the same size, in every finite dimension, $0\\le A\\le B$ in the Loewner order implies $f(A)\\le f(B)$, where $f(A)$ and $f(B)$ are defined by spectral functional calculus.",
+      "id": "matrix-order",
+      "lean_fragment": "def YuOhSkewInformation.operatorMonotone (f : ℝ → ℝ) : Prop :=\n  ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ),\n    A.PosSemidef → B.PosSemidef → A ≤ B → cfc f A ≤ cfc f B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f:[0,\\infty)\\to[0,\\infty)$. For complex Hermitian matrices $A,B$ of the same size, in every finite dimension, $0\\le A\\le B$ in the Loewner order implies $f(A)\\le f(B)$, where $f(A)$ and $f(B)$ are defined by spectral functional calculus. Assume $xf(1/x)=f(x)$ for every $x>0$, $f(1)=1$, and $f(0)>0$.",
+      "id": "scalar-admissibility",
+      "lean_fragment": "def YuOhSkewInformation.admissible (f : ℝ → ℝ) : Prop :=\n  (∀ x, 0 ≤ x → 0 ≤ f x) ∧\n    YuOhSkewInformation.operatorMonotone f ∧\n    (∀ x, 0 < x → x * f (1 / x) = f x) ∧ f 1 = 1 ∧ 0 < f 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$",
+      "id": "eq-a5",
+      "lean_fragment": "(1 + x - f 0 * (1 - x) ^ 2 / (2 * f x)) / (2 * f x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every regular normalized symmetric operator monotone function $f$, define \n\n$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$\n\nIs it always true that $\\lambda_f=\\min\\{1,1/(4f(0))\\}$? Equivalently, is $\\min\\{1,1/(4f(0))\\}$ the least element of $\\{F_f(x):x\\ge 0\\}$ for every such $f$?",
+      "id": "endpoint-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ f : ℝ → ℝ, YuOhSkewInformation.admissible f →\n    IsLeast (YuOhSkewInformation.lambdaIntegrand f '' Set.Ici 0) (min 1 (1 / (4 * f 0)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the conjecture that the smaller of $F_f(0)$ and $F_f(1)$ is attained and bounds every value from below for each admissible function.",
+      "credit": "Sixia Yu and C. H. Oh posed the endpoint conjecture in 2013. The later counterexample and Lean refutation are credited to TrureTuring.",
+      "motivation": "The minimum $\\lambda_f$ determines the constant in Eq. (23), the uncertainty bound involving metric-adjusted skew information.",
+      "statement": "For every regular normalized symmetric operator monotone function $f$, define \n\n$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$\n\nIs it always true that $\\lambda_f=\\min\\{1,1/(4f(0))\\}$? Equivalently, is $\\min\\{1,1/(4f(0))\\}$ the least element of $\\{F_f(x):x\\ge 0\\}$ for every such $f$?",
+      "title": "Yu–Oh conjecture on the metric-adjusted skew information constant"
+    },
+    "zh": {
+      "contribution": "形式目标要求对每个合格函数，$F_f(0)$ 与 $F_f(1)$ 的较小值能够达到，并且是所有函数值的下界。",
+      "credit": "Sixia Yu 与 C. H. Oh 在 2013 年预印本提出端点公式。后续反例和 Lean 否证归于 TrureTuring。",
+      "motivation": "最小值 $\\lambda_f$ 决定论文式 (23) 中与度量调整斜信息相关的不确定性界的常数。",
+      "statement": "对任意正则、归一化、对称的算子单调函数 $f$，定义 \n\n$$F_f(x)=\\frac{1}{2f(x)}\\left(1+x-\\frac{f(0)(1-x)^2}{2f(x)}\\right)\\quad (x\\ge 0),\\qquad \\lambda_f=\\min_{x\\ge 0}F_f(x).$$\n\n是否总有 $\\lambda_f=\\min\\{1,1/(4f(0))\\}$？等价地，对每个这样的 $f$，$\\min\\{1,1/(4f(0))\\}$ 是否为 $\\{F_f(x):x\\ge 0\\}$ 的最小元？",
+      "title": "Yu–Oh 的度量调整斜信息常数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155204-33D4-YuOhSkewInformationLambda",
+  "review_scope": {
+    "boundary_cases": "Regularity and scalar monotonicity keep both denominators positive at every nonnegative input. The reciprocal equation uses positive inputs. Both endpoint test points are included.",
+    "correspondence": {
+      "conclusion": "For every admissible function the smaller endpoint value is in the image of the integrand and is a lower bound for the image.",
+      "correspondence": "The matrix premise and conclusion retain the order direction. The image over Set.Ici 0 and the IsLeast predicate express the attained minimum in the paper.",
+      "definitions": "The paragraph after Eq. (20) gives the function class. Eq. (A.5) gives the scalar objective, including both factors of 2f(x).",
+      "hypotheses": "The target includes the scalar range, Loewner monotonicity in every finite matrix size, symmetry, normalization, and strict regularity.",
+      "reviewer": "site-review-6r8BLGJV4hgJnl12byyfKJkLxc_2Bd1XRtm6SK3uPcI",
+      "scope": "This is the full endpoint conjecture in Appendix 2, including its small-f(0) case. The independence question and the Park refinement question are distinct.",
+      "source_statement": "Page 5 of arXiv:1303.6404v1 defines the minimum in Appendix 2 and conjectures that it always equals the smaller endpoint value."
+    },
+    "dependencies": "The target depends on Mathlib. The separate proof candidate relies on the fixed TrureTuring revision and awaits the server and repository CI checks.",
+    "domains": "The scalar conditions and minimum concern the closed nonnegative half-line. The order condition ranges over complex matrices of every finite size.",
+    "nonvacuity": "The fixed upstream counterexample is certified admissible and its image contains the value used to contradict the conjectured lower bound.",
+    "preparer": "site-publication-a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
+    "reviewer": "site-review-6r8BLGJV4hgJnl12byyfKJkLxc_2Bd1XRtm6SK3uPcI",
+    "source_sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87",
+    "target_digest": "2bf3cd7c9784bead7a4e5c4ad8f1e24f239b736a31d5b090af16041fe8a82c8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sixia Yu",
+      "C. H. Oh"
+    ],
+    "locator": "Page 5, Appendix 2, Range of λ_f. Equation (A.5) defines F. The paragraph beginning “We note that” states the conjecture in the sentence beginning “Numerical evidences show”.",
+    "path": "README.md",
+    "prior_credit": "Sixia Yu and C. H. Oh posed the endpoint formula in Appendix 2 of the 2013 preprint. TrureTuring later refuted the universally quantified formula by constructing a regular normalized symmetric operator monotone function with an interior value below both endpoint values.",
+    "revision": "a6a2d208e0d48c129492344b91fdfe63ea4cd92f",
+    "sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87"
+  },
+  "source_digest": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87",
+  "sources": {
+    "README.md": {
+      "sha256": "b0ad9466d6d2c2f9e8ca1148d886b82b13c4e065596fd5ed77d2778565188f87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator\n\n/-- Operator monotonicity on positive semidefinite complex matrices of every finite size. -/\ndef YuOhSkewInformation.operatorMonotone (f : ℝ → ℝ) : Prop :=\n  ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ),\n    A.PosSemidef → B.PosSemidef → A ≤ B → cfc f A ≤ cfc f B\n\n/-- The class of regular normalized symmetric operator monotone functions used by Yu and Oh. -/\ndef YuOhSkewInformation.admissible (f : ℝ → ℝ) : Prop :=\n  (∀ x, 0 ≤ x → 0 ≤ f x) ∧\n    YuOhSkewInformation.operatorMonotone f ∧\n    (∀ x, 0 < x → x * f (1 / x) = f x) ∧ f 1 = 1 ∧ 0 < f 0\n\n/-- The function minimized in Appendix 2, Eq. (A.5). -/\nnoncomputable def YuOhSkewInformation.lambdaIntegrand (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  (1 + x - f 0 * (1 - x) ^ 2 / (2 * f x)) / (2 * f x)\n\n/-- Yu and Oh's conjectured minimum in Appendix 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℝ → ℝ, YuOhSkewInformation.admissible f →\n    IsLeast (YuOhSkewInformation.lambdaIntegrand f '' Set.Ici 0) (min 1 (1 / (4 * f 0)))\n",
+    "state": "preparing",
+    "target_digest": "2bf3cd7c9784bead7a4e5c4ad8f1e24f239b736a31d5b090af16041fe8a82c8a"
+  },
+  "target_id": "proposition"
+}
